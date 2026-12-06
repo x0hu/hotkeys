@@ -11,6 +11,44 @@ Clipboard-to-URL shortcuts kept consistent between the Windows PC (AutoHotkey v1
 Not mirrored on purpose: the AHK hotstrings (`ethad`, `[[`, `ark`, `twit`, `blockscan`) stay Windows-only.
 Mac-only: Option+V (dextools tron).
 
+## Setup
+
+### Windows
+
+Nothing to configure for Caps Lock. `main.ahk` turns its toggle off (`SetCapsLockState, AlwaysOff`) and uses it as a modifier.
+Needs AutoHotkey v1.
+
+### Mac: Caps Lock needs Karabiner-Elements (required)
+
+Hammerspoon can't use Caps Lock as a modifier on its own. Karabiner-Elements turns Caps Lock into
+**Control+Option+Shift**, and every Caps Lock shortcut in `init.lua` is bound to that combination.
+Without this rule, the Caps Lock and Caps Lock+Cmd keyboard maps (dexscreener, elysium, gmgn) do nothing. All other shortcuts still work.
+
+1. Install Hammerspoon and Karabiner-Elements:
+   `brew install --cask hammerspoon karabiner-elements`
+2. Open Karabiner-Elements and allow what macOS asks for: the driver extension, plus Input Monitoring and Accessibility.
+3. Add this rule. Either paste it into the `"rules"` list under `complex_modifications` in `~/.config/karabiner/karabiner.json`,
+   or save it as a file in `~/.config/karabiner/assets/complex_modifications/` and enable it under **Complex Modifications → Add rule**.
+
+```json
+{
+  "description": "Caps Lock → Control+Option+Shift (for Hammerspoon hotkeys)",
+  "manipulators": [
+    {
+      "type": "basic",
+      "from": { "key_code": "caps_lock", "modifiers": { "optional": ["any"] } },
+      "to": [{ "key_code": "left_shift", "modifiers": ["left_control", "left_option"] }]
+    }
+  ]
+}
+```
+
+Once this rule is on, Caps Lock no longer turns capitals on and off, the same as on Windows.
+Hold it like a modifier: Caps Lock+1 sends Control+Option+Shift+1.
+Pressing Option as well changes nothing, because Option is already included. That is why Windows Caps Lock+Alt+E is Caps Lock+E on the Mac.
+
+4. Open Hammerspoon, allow Accessibility when asked, and make sure `~/.hammerspoon` is this repo.
+
 ## Keyboard map
 
 Every shortcut opens the site with the clipboard contents. Blue keys match `main.ahk`. Amber dashed keys are Mac-only.
