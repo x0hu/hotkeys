@@ -28,6 +28,7 @@ local shortcuts = {
     {{"alt"}, "x", "https://x.com/"},
     {{"alt"}, "z", "https://x.com/search?q=", "&src=typed_query"},
     {{"alt"}, "b", "https://bscscan.com/address/"},
+    {{"alt"}, "i", "https://explorer.inkonchain.com/address/"},
     {{"alt"}, "a", "https://arc.etherscan.io/address/", nil, "https://snowscan.xyz/address/"},  -- double-tap = snowscan
     {{"alt"}, "t", "https://tronscan.org/#/address/"},
     {{"alt"}, "q", "https://farcaster.xyz/~/search/recent?q="},

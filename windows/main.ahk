@@ -31,6 +31,7 @@ return
 !x::Run, https://x.com/%Clipboard%
 !z::Run, https://x.com/search?q=%Clipboard%&src=typed_query
 !b::Run, https://bscscan.com/address/%Clipboard%
+!i::Run, https://explorer.inkonchain.com/address/%Clipboard%
 
 !a::
     KeyWait, a
